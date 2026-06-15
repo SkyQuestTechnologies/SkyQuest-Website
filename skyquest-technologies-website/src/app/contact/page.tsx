@@ -45,7 +45,7 @@ export default function ContactPage() {
               <div>
                 <dt className="text-sm text-slate-500">Email</dt>
                 <dd>
-                  <a className="text-indigo-600 hover:underline" href="mailto:hello@skyquesttechnologies.com">
+                  <a className="text-indigo-600 hover:underline" href="mailto:info@skyquesttechnologies.com">
                     info@skyquesttechnologies.com
                   </a>
                 </dd>
@@ -66,7 +66,7 @@ export default function ContactPage() {
 
             <div className="mt-6">
               <Link
-                href="/services/alm"
+                href="/services#alm"
                 className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 text-white px-4 py-2 text-sm font-medium hover:bg-indigo-700"
               >
                 See our CI/CD &amp; ALM

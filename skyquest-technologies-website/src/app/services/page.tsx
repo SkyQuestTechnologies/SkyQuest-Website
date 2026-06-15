@@ -14,49 +14,67 @@ const services = [
     title: "AI Automation",
     blurb:
       "Event-driven workflows with Azure OpenAI + Power Automate/Logic Apps.",
-    href: "/services/ai-automation",
+    anchor: "ai-automation",
   },
   {
     title: "AI Agents",
     blurb:
       "Task copilots that summarize, triage, and take action in Dynamics/SharePoint.",
-    href: "/services/ai-agents",
+    anchor: "ai-agents",
   },
   {
     title: "AI Applications",
     blurb:
       "Power Apps with embedded AI for retrieval and decision support.",
-    href: "/services/ai-apps",
+    anchor: "ai-apps",
   },
   {
     title: "Power Apps Delivery",
     blurb:
       "Canvas/model-driven apps with AI experiences, Dataverse, and governance.",
-    href: "/services/power-apps",
+    anchor: "power-apps",
   },
   {
     title: "Dynamics 365 Sales",
     blurb:
       "Pipeline design, AI-assisted selling, dashboards, Outlook/Teams integration.",
-    href: "/services/dynamics-365-sales",
+    anchor: "d365",
   },
   {
     title: "Azure Automation",
     blurb:
       "Functions, Logic Apps, connectors, and secure API integrations.",
-    href: "/services/azure-automation",
+    anchor: "azure",
+  },
+  {
+    title: "HubSpot ↔ Dynamics",
+    blurb:
+      "Lead capture, bi-directional sync, scoring, and sales handoff automation.",
+    anchor: "hubspot",
+  },
+  {
+    title: "Azure DevOps",
+    blurb:
+      "Boards, Repos, and Pipelines for enterprise CI/CD, approvals, and traceability.",
+    anchor: "azure-devops",
+  },
+  {
+    title: "GitHub",
+    blurb:
+      "Org and repo administration, Actions automation, and code security at scale.",
+    anchor: "github",
   },
   {
     title: "Power Platform ALM (CI/CD)",
     blurb:
       "Source control, GitHub Actions, solution promotion, and environment governance.",
-    href: "/services/alm",
+    anchor: "alm",
   },
   {
     title: "Cost Optimization",
     blurb:
       "Right-sized infra, usage-based patterns, monitoring, and governance.",
-    href: "/services/cost-optimization",
+    anchor: "cost",
   },
 ];
 
@@ -93,7 +111,7 @@ export default function ServicesPage() {
         <h2 className="sr-only">Service packages</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <div key={s.title} className="group relative rounded-2xl bg-white/90 supports-[backdrop-filter]:bg-white/80 backdrop-blur ring-1 ring-slate-200 shadow-sm transition-all duration-300 hover:shadow-lg hover:ring-slate-300">
+            <div key={s.title} id={s.anchor} className="scroll-mt-24 group relative rounded-2xl bg-white/90 supports-[backdrop-filter]:bg-white/80 backdrop-blur ring-1 ring-slate-200 shadow-sm transition-all duration-300 hover:shadow-lg hover:ring-slate-300">
               <div className="p-6 h-full flex flex-col">
                 <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 ring-1 ring-indigo-100">
                   {/* Optional icon placeholder */}
@@ -102,7 +120,7 @@ export default function ServicesPage() {
                 <h3 className="text-slate-900 text-lg font-semibold">{s.title}</h3>
                 <p className="mt-2 text-slate-600 text-sm leading-relaxed">{s.blurb}</p>
                 <div className="mt-auto pt-4">
-                  <Link href={s.href} className="text-[13px] font-medium text-indigo-600 group-hover:text-indigo-700 inline-flex items-center gap-1">
+                  <Link href={`#${s.anchor}`} className="text-[13px] font-medium text-indigo-600 group-hover:text-indigo-700 inline-flex items-center gap-1">
                     Learn more <span aria-hidden>→</span>
                   </Link>
                 </div>

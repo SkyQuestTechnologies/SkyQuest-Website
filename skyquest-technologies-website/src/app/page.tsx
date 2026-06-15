@@ -54,7 +54,7 @@ export default function Home() {
             <Link href="/services" className="btn-primary bg-white text-[var(--brand-ink)] hover:bg-slate-100">Explore Services</Link>
             <Link href="/contact" className="btn-primary bg-white text-[var(--brand-ink)] hover:bg-slate-100">Get a Quote</Link>
           </div>
-          <ul className="mx-auto mt-8 grid max-w-2xl gap-2 text-sm text-slate-700 text-white">
+          <ul className="mx-auto mt-8 grid max-w-2xl gap-2 text-sm text-white">
             <li>• AI automation in weeks, not months</li>
             <li>• Dynamics 365 Sales pipelines & agent assist</li>
             <li>• Power Apps with enterprise-grade security</li>
@@ -66,7 +66,7 @@ export default function Home() {
 
       {/* ENTERPRISE PLATFORM BADGES — after first Showcase */}
 
-      <section id="delivery" className="relative bg-black -mt-12 md:-mt-15 pt-12 md:pt-8">
+      <section id="partners-band" className="relative bg-black -mt-12 md:-mt-15 pt-12 md:pt-8">
         <PartnerCarousel />
       </section>
 
@@ -171,7 +171,8 @@ export default function Home() {
             <Card title="Dynamics 365 Sales" body="Pipeline design, AI-assisted selling, dashboards, Outlook/Teams integration." href="/services#d365" />
             <Card title="Azure Automation" body="Functions, Logic Apps, connectors, and secure API integrations." href="/services#azure" />
             <Card title="HubSpot ↔ Dynamics" body="Lead capture, bi-directional sync, scoring, and sales handoff automation." href="/services#hubspot" />
-            <Card title="DevOps" body=" Azure DevOps, Source control, GitHub Actions CI/CD, and environment promotions." href="/services#alm" />
+            <Card title="Azure DevOps" body="Boards, Repos, and Pipelines for enterprise CI/CD, approvals, and traceability." href="/services#azure-devops" />
+            <Card title="GitHub" body="Org and repo administration, Actions automation, and code security at scale." href="/services#github" />
             <Card title="Cost Optimization" body="Right-sized infra, usage-based patterns, monitoring, and governance." href="/services#cost" />
           </div>
         </div>
@@ -194,7 +195,7 @@ export default function Home() {
             <h2 className="text-3xl font-semibold leading-tight mb-4">
               Short iterations, visible progress, strong governance.
             </h2>
-            <p className="text-gray-300 mb-6">
+            <p className="text-white-200 mb-6">
               Two-week sprints, demos, and acceptance criteria in the open. We
               document, train, and set up CI/CD to keep quality and cost under
               control.
@@ -206,13 +207,13 @@ export default function Home() {
 
           {/* Your image or visual block */}
           <div className="bg-white/5 border border-white/10 rounded-2xl h-[300px] flex items-center justify-center">
-            <p className="text-gray-400 italic">Iterative delivery with demos and CI/CD</p>
+            <p className="text-gray-300 italic">Iterative delivery with demos and CI/CD</p>
           </div>
         </div>
       </section>
 
       {/* subtle divider */}
-      <div className="pontier-events-none h-0 -mb-12 md:-mb-16"></div>
+      <div className="pointer-events-none h-0 -mb-12 md:-mb-16"></div>
 
       {/* SECURITY & GOVERNANCE */}
       <section
@@ -232,7 +233,7 @@ export default function Home() {
             Enterprise-grade controls from day one.
           </h2>
 
-          <div className="grid md:grid-cols-2 gap-8 text-white-200">
+          <div className="grid md:grid-cols-2 gap-8 text-slate-100">
             <div>
               <p>Least privilege & Managed Identities</p>
               <p>Private Links/VNET & network isolation</p>
@@ -252,7 +253,7 @@ export default function Home() {
         </div>
 
         {/* small negative margin to flow into next section */}
-        <div className="pointer-events-none pointer-events-none absolute inset-x-0 bottom-0 h-24 -z-10 bg-gradient-to-b from-transparent to-white md:pt-16" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 -z-10 bg-gradient-to-b from-transparent to-white md:pt-16" />
       </section>
     </>
   );

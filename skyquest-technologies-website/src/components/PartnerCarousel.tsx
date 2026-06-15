@@ -9,6 +9,7 @@ const techCards = [
   { title: 'Power Platform', logo: '/logos/power-platform.svg', desc: 'Low-code automation, apps, and analytics that scale across enterprise.' },
   { title: 'Dynamics 365', logo: '/logos/dynamics.svg', desc: 'Sales, service, and business processes connected through Dataverse.' },
   { title: 'GitHub', logo: '/logos/github.svg', desc: 'DevOps, CI/CD, and version control built for Power Platform pipelines.' },
+  { title: 'Azure DevOps', logo: '/logos/azure-devops.svg', desc: 'CI/CD pipelines, and administration for Power Platform.' },
   { title: 'HubSpot', logo: '/logos/hubspot.svg', desc: 'CRM integration and marketing automation aligned with Microsoft ecosystem.' },
   { title: 'Microsoft Copilot', logo: '/logos/microsoft-copilot.svg', desc: 'AI copilots that enhance productivity across Office and Dynamics.' },
   { title: 'Azure OpenAI', logo: '/logos/openai.svg', desc: 'Secure AI integration within Microsoft cloud for enterprise governance.' },
