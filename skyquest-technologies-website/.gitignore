@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build output
+.next/
+out/
+dist/
+build/
+
+# Local environment variables
+.env*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Coverage & test output
+coverage/
+*.lcov
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# DreamHost deployment notes
+DreamHost-DEPLOY-README.txt
+
+# Public uploads (optional)
+public/uploads/
+public/tmp/
+
+# Optional: Ignore large media or exports
+*.zip
+*.tar.gz
+*.mp4
+*.mov
+*.avi
+*.psd
+*.ai
+*.sketch
+*.bak
