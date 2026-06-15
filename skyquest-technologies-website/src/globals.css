@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+
+/* Brand tokens */
+:root {
+  --brand-primary: #4f46e5;
+  --brand-accent:  #fefefe;
+  --brand-violet:  #020005;
+  --brand-ink:   #0f172a;
+  --brand-mute:  #475569;
+  --brand-line:  rgba(15,23,42,.14);
+  --brand-surface:#ffffff;
+  --brand-base:  #eeeff3;
+}
+
+:root {
+  --brand-bg: #16079c; /* Default white */
+}
+
+:root { 
+  --section-bg: #0a2540; 
+} /* change this to test colors */
+
+:root {
+  --section-bg: #111111;
+}
+
+.hero-overlay {
+  background: none !important;
+  background-image: none !important;
+}
+
+.hero {
+  background: radial-gradient(ellipse at top, rgba(0,0,0,0.05), transparent 60%);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-[var(--brand-base)] text-[var(--brand-ink)] antialiased; }
+  h1,h2,h3 { letter-spacing:-0.015em; }
+  h1 { @apply text-5xl sm:text-6xl font-bold leading-tight text-[var(--brand-ink)]; }
+  h2 { @apply text-3xl font-semibold tracking-tight; }
+  h3 { @apply text-xl font-semibold; }
+  p  { @apply text-[var(--brand-mute)] leading-relaxed; }
+}
+
+/* ✅ All custom utilities/components live inside this block, in this order */
+@layer components {
+  /* Surfaces & cards */
+  .surface {
+    @apply bg-[var(--brand-surface)] border border-[var(--brand-line)] rounded-2xl shadow-sm;
+  }
+  .card {
+    @apply surface p-6 rounded-2xl transition-all duration-200 ease-out;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(15,23,42,0.08);
+  }
+  /* Do NOT @apply .card here (it won't exist yet during build) */
+  .card-accent {
+    @apply surface p-6 rounded-2xl border-t-4 transition-all duration-200 ease-out;
+    border-top-color: var(--brand-accent);
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .card-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(15,23,42,0.08);
+  }
+
+  /* Pills & buttons */
+  .pill { @apply inline-flex items-center gap-2 rounded-full border border-[var(--brand-line)] bg-white/80 px-4 py-1 text-xs text-[var(--brand-mute)] shadow-sm backdrop-blur; }
+  .btn { @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-medium transition; }
+  .btn-primary { @apply btn text-white bg-[var(--brand-ink)] hover:bg-slate-800 shadow-sm; }
+  .btn-outline { @apply btn border border-[var(--brand-line)] hover:bg-slate-50; }
+  .btn-glow {
+    @apply btn text-black bg-[var(--brand-accent)] hover:bg-sky-600 shadow-sm;
+    box-shadow: 0 0 0 0 rgba(158, 160, 161, 0.4);
+    transition: box-shadow .3s ease;
+  }
+  .btn-glow:hover { box-shadow: 0 0 0 6px rgba(14,165,233,.15); }
+
+  /* Sections */
+  .section          { @apply py-20 md:py-28 relative; }
+  .section-alt      { @apply py-20 md:py-28 relative bg-gradient-to-b from-slate-50 to-white; }
+  .section-dark     { @apply py-20 md:py-28 relative bg-[var(--brand-ink)] text-white; }
+  .section-dark h2, .section-dark h3 { @apply text-white; }
+  .section-bordered { @apply border-y border-[var(--brand-line)] bg-gradient-to-b from-white to-white; }
+}
+
+/* ---------- Enterprise color themes (section wrappers) ---------- */
+/* Each theme sets an accent + subtle tinted background. Use on <section> */
+
+.theme-azure {
+  --brand-accent: #252c56; /* Sky 500 */
+  background:
+    radial-gradient(900px 400px at 85% -10%, rgba(14,165,233,.12), transparent 0%),
+    linear-gradient(180deg, #f8fbff 0%, #ffffff 85%);
+}
+
+.theme-indigo {
+  --brand-accent: #6366f1; /* Indigo 500 */
+  background:
+    radial-gradient(900px 400px at 15% -10%, rgba(99,102,241,.12), transparent 60%),
+    linear-gradient(180deg, #f7f6ff 0%, #ffffff 85%);
+}
+
+.theme-teal {
+  --brand-accent: #0d9488; /* Teal 600 */
+  background:
+    radial-gradient(900px 400px at 85% -10%, rgba(13,148,136,.12), transparent 60%),
+    linear-gradient(180deg, #f4fffb 0%, #ffffff 85%);
+}
+
+.theme-emerald {
+  --brand-accent: #10b981; /* Emerald 500 */
+  background:
+    radial-gradient(900px 400px at 15% -10%, rgba(16,185,129,.12), transparent 60%),
+    linear-gradient(180deg, #f5fff9 0%, #ffffff 85%);
+}
+
+.theme-amber {
+  --brand-accent: #f59e0b; /* Amber 500 */
+  background:
+    radial-gradient(900px 400px at 85% -10%, rgba(245,158,11,.10), transparent 60%),
+    linear-gradient(180deg, #fffaf3 0%, #ffffff 85%);
+}
+
+.theme-rose {
+  --brand-accent: #f43f5e; /* Rose 500 */
+  background:
+    radial-gradient(900px 400px at 15% -10%, rgba(244,63,94,.10), transparent 60%),
+    linear-gradient(180deg, #7a404c 0%, #ffffff 85%);
+}
+
+/* Optional subtle pattern you can layer on themes */
+.pattern-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(15,23,42,.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* ----------- Gradient enterprise backgrounds ----------- */
+.gradient-indigo {
+  background: linear-gradient(180deg, #ffffff 0%, #17152e 40%, #2e2b54 100%);
+}
+.gradient-azure {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #ffffff 100%);
+}
+.gradient-emerald {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #ffffff 100%);
+}
+.gradient-teal {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #ffffff 100%);
+}
+.gradient-dark {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  color: white;
+}
+.gradient-contact {
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 80%);
+}
+
+.hero-overlay {
+  background: none !important;
+  background-image: none !important;
+}
+
+
+/* Utilities that don't need @apply can live outside components */
+.container { @apply mx-auto max-w-[72rem] px-4; }
+
+/* Hero overlay tint */
+/* .hero-overlay {
+  background: none
+} */
+
+/* Helpers */
+.divider { @apply border-t border-[var(--brand-line)] my-12; }
+:focus-visible { outline: 2px solid var(--brand-accent); outline-offset:2px; }
+.bg-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(15,23,42,0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* HubSpot polish (unchanged) */
+.hsx .hs-form-field { margin-bottom:.75rem; }
+.hsx label { display:block; font-size:.875rem; color:var(--brand-mute); margin-bottom:.25rem; }
+.hsx input[type=text], .hsx input[type=email], .hsx input[type=tel], .hsx textarea, .hsx select {
+  width:100%; border:1px solid var(--brand-line); border-radius:1rem; padding:.625rem .75rem; background:#fff;
+}
+.hsx textarea { min-height:120px; }
+.hsx input:focus, .hsx textarea:focus, .hsx select:focus { outline:none; border-color:var(--brand-accent); box-shadow:0 0 0 3px rgba(14,165,233,.15); }
+.hsx .hs-error-msgs label, .hsx .hs-error-msg { color:#ef4444; font-size:.75rem; }
+.hsx .hs-button.primary, .hsx input[type=submit] { background:var(--brand-ink); color:white; border:1px solid var(--brand-ink); border-radius:1rem; padding:.625rem 1rem; font-size:.875rem; cursor:pointer; }
+.hsx .hs-button.primary:hover, .hsx input[type=submit]:hover { background:#1f2937; border-color:#1f2937; }
+
+/* Image frames */
+.img-frame {
+  @apply relative overflow-hidden rounded-2xl border border-[var(--brand-line)] bg-white shadow-sm;
+}
+.img-shadow { box-shadow: 0 12px 40px rgba(2, 6, 23, .12); } /* deeper, but still tasteful */
+
+/* Corner glow to emphasize AI/tech */
+.img-glow::after {
+  content:"";
+  position:absolute; inset:-1px;
+  pointer-events:none; border-radius:1rem;
+  background:
+    radial-gradient(240px 160px at 90% 10%, color-mix(in srgb, var(--brand-accent) 35%, transparent) 0%, transparent 70%),
+    radial-gradient(240px 160px at 10% 90%, color-mix(in srgb, var(--brand-accent) 25%, transparent) 0%, transparent 70%);
+  opacity:.7;
+}
+
+/* Tech badges (platform tags) */
+.tech-badge {
+  @apply inline-flex items-center justify-center text-sm font-medium tracking-wide text-[var(--brand-ink)]
+         px-6 py-2 rounded-xl border border-[var(--brand-line)] bg-gradient-to-b from-white to-slate-50
+         shadow-[0_2px_6px_rgba(15,23,42,0.04)] transition-all duration-300 ease-out;
+}
+
+.tech-badge:hover {
+  background: linear-gradient(180deg, #cbdce8 0%, #e0f2fe 100%);
+  color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(14,165,233,0.15);
+}
+
+/* Animated glow pulse for top-tier platforms (like Azure/OpenAI) */
+.tech-badge.glow {
+  position: relative;
+  z-index: 0;
+}
+.tech-badge.glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 50% 50%, rgba(14,165,233,0.25) 0%, transparent 70%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.tech-badge.glow:hover::after {
+  opacity: 1;
+}
+.hero-overlay { background: none !important; background-image: none !important; }
+
+/* Force all gradient utilities to transparent for color testing */
+[class*="gradient-"] {
+  background: none !important;
+  background-image: none !important;
+}
+
+/* Force Showcase text white when section is dark */
+section.bg-\[var\(--section-bg\)\] h1,
+section.bg-\[var\(--section-bg\)\] h2,
+section.bg-\[var\(--section-bg\)\] h3,
+section.bg-\[var\(--section-bg\)\] p,
+section.bg-\[var\(--section-bg\)\] span {
+  color: #ffffff !important;
+}
+
+footer {
+  background-color: #000; /* pure black */
+}
+footer h3 {
+  color: #fff;
+}
+footer p,
+footer li {
+  color: rgba(255, 255, 255, 0.8);
+}
+footer a:hover {
+  color: #fff;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+#delivery [class*="-mt-"], 
+#delivery [class*="translate-y-"] {
+  margin-top: 0 !important;
+  transform: none !important;
+}
+
+.section, section { position: relative; }
+
+/* Controls visible on dark backgrounds */
+.swiper-button-prev,
+.swiper-button-next { color: #fff; }
+
+.swiper-pagination-bullet { background: rgba(255,255,255,.4); }
+.swiper-pagination-bullet-active { background: #fff; }
